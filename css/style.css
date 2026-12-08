@@ -238,10 +238,26 @@ nav {
   padding: 3rem 4rem;
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 40%); /* Chữ | Nhân vật 3D */
+  align-items: center;
   gap: 2rem;
+}
+
+/* Nhân vật 3D (js/avatar.js) */
+.hero-avatar {
+  position: relative;
+  z-index: 1;
+  height: min(72vh, 620px);
+  min-height: 360px;
+  /* Mờ dần ở đáy để phần thân bị cắt trông tự nhiên */
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+.hero-avatar canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* Chữ Hán to ở background */
@@ -751,6 +767,12 @@ nav {
    15. RESPONSIVE — Mobile / Tablet
    ✏️ SỬA breakpoint 900px nếu cần
 ================================================================ */
+@media (max-width: 1000px) {
+  /* Nhân vật 3D xuống dưới phần chữ */
+  .hero-main { grid-template-columns: 1fr; }
+  .hero-avatar { height: 420px; min-height: 0; }
+}
+
 @media (max-width: 900px) {
 
   /* Nav */
