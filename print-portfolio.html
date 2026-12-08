@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Vy Lo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:      #1a1714;
+      --paper:    #f0ebe0;
+      --paper-md: #e8e0d0;
+      --paper-dk: #ddd4c0;
+      --accent:   #c4392b;
+      --muted:    #8a7f72;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── SCREEN: preview layout ── */
+    @media screen {
+      body { padding: 2rem; }
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 2rem;
+        background: var(--paper);
+        box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+        padding: 14mm 16mm;
+        position: relative;
+        overflow: hidden;
+      }
+      .print-hint {
+        text-align: center;
+        font-family: 'Space Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        color: var(--muted);
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    /* ── PRINT layout ── */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 16mm;
+      }
+      body { background: var(--paper); }
+      .print-hint { display: none; }
+      .page {
+        width: 100%;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .page:last-child { page-break-after: avoid; break-after: avoid; }
+    }
+
+    /* ══════════════════════════════════
+       PAGE SHARED COMPONENTS
+    ══════════════════════════════════ */
+    .pg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .pg-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.35em;
+    }
+    .pg-meta {
+      font-size: 7px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    /* Project title block */
+    .proj-title-block {
+      margin-bottom: 10px;
+    }
+    .proj-num-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .proj-num {
+      font-size: 7px;
+      color: var(--muted);
+      border: 1px solid var(--muted);
+      padding: 1px 5px;
+    }
+    .role-pill {
+      font-size: 6px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border: 1px solid var(--ink);
+    }
+    .role-pill.filled { background: var(--ink); color: var(--paper); }
+    .proj-name {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 900;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    .proj-name .accent { color: var(--accent); }
+    .proj-name.sm { font-size: 22px; }
+
+    /* Tags row */
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .tag {
+      font-size: 6px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--ink);
+      padding: 2px 7px;
+    }
+
+    /* Two-column content layout */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .content-grid.wide { grid-template-columns: 1.4fr 1fr; }
+    .content-grid.narrow { grid-template-columns: 1fr 1fr; }
+
+    /* Sections */
+    .section {
+      margin-bottom: 10px;
+    }
+    .section-label {
+      font-size: 6px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 3px;
+    }
+    .section-body {
+      font-family: 'IM Fell English', serif;
+      font-size: 9.5px;
+      line-height: 1.7;
+    }
+
+    /* Timeline steps */
+    .steps { display: flex; flex-direction: column; gap: 0; }
+    .step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 6px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(26,23,20,0.15);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      font-size: 6px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      padding-top: 1px;
+    }
+    .step-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 9px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .step-desc {
+      font-size: 7.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Outcome box */
+    .outcome {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+    .outcome-label {
+      font-size: 6px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 4px;
+    }
+    .outcome-text {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 9px;
+      line-height: 1.6;
+    }
+
+    /* Contribution box */
+    .contrib {
+      border: 1.5px solid var(--ink);
+      padding: 8px 10px;
+    }
+    .contrib-head {
+      font-size: 6px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .contrib-row {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+      margin-bottom: 3px;
+    }
+    .contrib-dot {
+      width: 4px; height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .contrib-text { font-size: 7.5px; line-height: 1.5; }
+    .contrib-other { font-size: 7px; color: var(--muted); padding-left: 10px; margin-top: 2px; }
+
+    /* Stats row */
+    .stats-row {
+      display: flex;
+      gap: 0;
+      margin-top: 6px;
+    }
+    .stat-cell {
+      flex: 1;
+      border: 1px solid var(--ink);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .stat-cell + .stat-cell { border-left: none; }
+    .stat-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .stat-sub {
+      font-size: 6px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Award badge */
+    .awards-list { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+    .award-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 8px;
+      line-height: 1.4;
+    }
+    .award-dot {
+      width: 14px; height: 14px;
+      background: var(--accent);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .award-dot span { color: var(--paper); font-size: 7px; font-weight: 700; }
+
+    /* Divider */
+    .divider { border: none; border-top: 1px solid var(--ink); margin: 8px 0; }
+
+    /* Page footer */
+    .pg-footer {
+      position: absolute;
+      bottom: 8mm;
+      left: 16mm;
+      right: 16mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 6px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      border-top: 1px solid rgba(26,23,20,0.2);
+      padding-top: 4px;
+    }
+
+    /* Full-width section */
+    .full { }
+
+    /* Link display */
+    .links-inline {
+      font-size: 7px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .links-inline a { color: var(--accent); }
+
+    /* Community sections */
+    .comm-section {
+      border: 1.5px solid var(--ink);
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .comm-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 5px;
+    }
+    .comm-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .comm-role {
+      font-size: 7px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .comm-year {
+      font-size: 7px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+    .comm-body {
+      font-family: 'IM Fell English', serif;
+      font-size: 9px;
+      line-height: 1.65;
+      margin-bottom: 5px;
+    }
+
+    /* Cover page */
+    .cover-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      min-height: 265mm;
+    }
+    .cover-eyebrow {
+      font-size: 8px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .cover-name {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 900;
+      font-size: 56px;
+      line-height: 0.9;
+      margin-bottom: 24px;
+    }
+    .cover-name .accent { color: var(--accent); }
+    .cover-line {
+      width: 60px;
+      height: 1.5px;
+      background: var(--ink);
+      margin-bottom: 20px;
+    }
+    .cover-desc {
+      font-family: 'IM Fell English', serif;
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 300px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .cover-toc {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 320px;
+    }
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(26,23,20,0.15);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+    }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-title { font-family: 'Noto Serif JP', serif; font-weight: 700; font-size: 10px; }
+    .toc-sub { font-size: 7px; color: var(--muted); }
+    .toc-num { font-size: 7px; color: var(--muted); letter-spacing: 0.15em; }
+    .cover-footer-line {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7px;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+    }
+
+    /* IPA sample */
+    .ipa-sample {
+      font-family: 'IM Fell English', serif;
+      font-size: 8px;
+      line-height: 1.8;
+      border-left: 2px solid var(--accent);
+      padding-left: 8px;
+      margin-top: 5px;
+      color: var(--muted);
+    }
+    .ipa-sample span { color: var(--ink); font-style: italic; }
+
+    /* Loss chart */
+    .loss-chart { margin-top: 6px; }
+    .loss-row { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .loss-label { font-size: 7px; color: var(--muted); width: 48px; flex-shrink: 0; }
+    .loss-bar-wrap { flex: 1; height: 5px; background: var(--paper-dk); }
+    .loss-bar { height: 100%; background: var(--ink); }
+    .loss-bar.final { background: var(--accent); }
+    .loss-val { font-size: 7px; width: 32px; text-align: right; }
+
+    /* Image strip */
+    .img-strip {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 0;
+      height: 160px;
+      border: 1px solid var(--ink);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .img-strip img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      border-right: 1px solid var(--ink);
+    }
+    .img-strip img:last-child { border-right: none; }
+
+    /* Accent line decoration */
+    .accent-line {
+      width: 30px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    /* Three-col community layout */
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .mini-comm {
+      border: 1px solid var(--ink);
+      padding: 7px 8px;
+    }
+    .mini-comm-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .mini-comm-role {
+      font-size: 6px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .mini-comm-body {
+      font-size: 7.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<p class="print-hint">PRINT PORTFOLIO — File → Print → A4 · Scale: 100% · No margins (already set)</p>
+
+<!-- ══════════════════════════════════════════
+     PAGE 0 — COVER
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pg-header">
+    <div class="pg-logo">V y L o</div>
+    <div class="pg-meta">PORTFOLIO — 2025 / 2026</div>
+  </div>
+
+  <div class="cover-content">
+    <div class="cover-eyebrow">Selected Work</div>
+    <div class="cover-name">Vy<br><span class="accent">Lo.</span></div>
+    <div class="cover-line"></div>
+    <div class="cover-desc">
+      Game developer, simulation engineer, and data researcher based in Orlando.
+      Building at the intersection of physical hardware and interactive software.
+    </div>
+
+    <div class="cover-toc">
+      <div class="toc-item">
+        <div>
+          <div class="toc-title">EvaLabs Duck Game</div>
+          <div class="toc-sub">MR · Unreal Engine 5.6 · Meta Quest</div>
+        </div>
+        <div class="toc-num">01</div>
+      </div>
+      <div class="toc-item">
+        <div>
+          <div class="toc-title">Red Bull F1 Simulator</div>
+          <div class="toc-sub">Hardware Build · ButtKicker Haptics</div>
+        </div>
+        <div class="toc-num">02</div>
+      </div>
+      <div class="toc-item">
+        <div>
+          <div class="toc-title">No-Button Fighter</div>
+          <div class="toc-sub">Unity · Ultraleap · Gesture Control</div>
+        </div>
+        <div class="toc-num">03</div>
+      </div>
+      <div class="toc-item">
+        <div>
+          <div class="toc-title">Drone Olympic Simulation</div>
+          <div class="toc-sub">Unity · C# · Cinematic Camera</div>
+        </div>
+        <div class="toc-num">04</div>
+      </div>
+      <div class="toc-item">
+        <div>
+          <div class="toc-title">NLP IPA Research</div>
+          <div class="toc-sub">PyTorch · Transformers · CoVoST 2</div>
+        </div>
+        <div class="toc-num">05</div>
+      </div>
+      <div class="toc-item">
+        <div>
+          <div class="toc-title">Multi-Dataset EDA</div>
+          <div class="toc-sub">Python · Pandas · Plotly Express</div>
+        </div>
+        <div class="toc-num">06</div>
+      </div>
+      <div class="toc-item">
+        <div>
+          <div class="toc-title">Community & Activities</div>
+          <div class="toc-sub">FlightFes · Press Club · Hanfu Orlando</div>
+        </div>
+        <div class="toc-num">07</div>
+      </div>
+    </div>
+
+    <div class="cover-footer-line">
+      <span>vykhanh19032005@gmail.com</span>
+      <span>github.com/Vuyne</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 7 — RERASSOR
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pg-header">
+    <div class="pg-logo">V y L o</div>
+    <div class="pg-meta">01 / 08 — ROBOTICS & EMBEDDED</div>
+  </div>
+
+  <div class="proj-title-block">
+    <div class="proj-num-row">
+      <span class="proj-num">001 — 2026</span>
+      <span class="role-pill filled">Simulation Engineer</span>
+      <span class="role-pill">Volunteer</span>
+      <img src="images/Robotics/Rerassor/ncs-logo.png" alt="National Center for Simulation" style="height:22px;margin-left:6px;opacity:0.85;">
+    </div>
+    <div class="proj-name">RE-RASSOR<br><span class="accent">Robot Rover</span></div>
+    <div class="tags-row">
+      <span class="tag">ESP32-CAM</span>
+      <span class="tag">WebSocket</span>
+      <span class="tag">React</span>
+      <span class="tag">Node.js</span>
+      <span class="tag">MPU9250</span>
+      <span class="tag">Nginx</span>
+      <span class="tag">Arduino</span>
+      <span class="tag">3D Print</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:0;border:1px solid var(--ink);overflow:hidden;margin-bottom:10px;">
+    <img src="images/Robotics/Rerassor/rerassor-1.jpg" alt="RE-RASSOR rover" style="grid-column:1/-1;width:100%;height:200px;object-fit:cover;object-position:50% 55%;display:block;border-bottom:1px solid var(--ink);">
+    <img src="images/Robotics/Rerassor/rerassor-2.jpg" alt="MPU9250 wiring" style="grid-column:1/-1;width:100%;height:200px;object-fit:cover;object-position:50% 30%;display:block;">
+  </div>
+
+  <div class="content-grid wide">
+    <div>
+      <div class="section">
+        <div class="section-label">Overview</div>
+        <div class="section-body">
+          Volunteer Simulation Engineer at the <strong>National Center for Simulation</strong> (Orlando, FL).
+          Added a live ESP32-CAM video stream to the RE-RASSOR 3D-printed rover —
+          WebSocket binary relay through Node.js/Nginx on Vultr, React frontend at re-rassor.com.
+          Integrated MPU9250 IMU for yaw/pitch/roll telemetry and fixed two blocking bugs
+          (Connect button disabled, movement commands not reaching rover).
+        </div>
+        <div class="links-inline">
+          re-rassor.com &nbsp;·&nbsp; github.com/Vuyne/rerassor-camera-backup &nbsp;·&nbsp; ncs.org
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">My Contributions</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div>
+              <div class="step-title">Live Camera Stream</div>
+              <div class="step-desc">Wrote ESP32-CAM firmware to push JPEG frames over WebSocket to the cloud server. Extended server.cjs to relay binary frames to browser clients. Built CameraFeed React component with offline/waiting states.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div>
+              <div class="step-title">Bug Fixes — Connect & Movement</div>
+              <div class="step-desc">Fixed ConnectedClients secret-match bug (server not sending secret field). Fixed Controller field-name mismatch so movement commands actually reach the rover.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div>
+              <div class="step-title">IMU Bring-up (MPU9250)</div>
+              <div class="step-desc">Wired MPU9250 to rover ESP32 (SDA GPIO2 / SCL GPIO15). Re-enabled IMU code, added detection message, instrumented mpu.update() latency to diagnose motor jitter.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div>
+              <div class="step-title">Deploy Pipeline</div>
+              <div class="step-desc">Resolved esbuild platform errors, heap OOM, Nginx permission issues, and Mixed Content WSS errors. Documented the full build → copy → chown → reload workflow.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <div class="outcome-label">Outcome</div>
+        <div class="outcome-text">
+          Fully operational rover with live video feed, working controls, and IMU telemetry pipeline —
+          deployed on re-rassor.com with a documented, repeatable deploy process.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer">
+    <span>Vy Lo · Portfolio 2026</span>
+    <span>01 — RE-RASSOR Robot Rover</span>
+    <span>ESP32 · WebSocket · React · Node.js</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — EVALABS DUCK GAME
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pg-header">
+    <div class="pg-logo">V y L o</div>
+    <div class="pg-meta">02 / 08 — GAME & SIMULATION</div>
+  </div>
+
+  <div class="proj-title-block">
+    <div class="proj-num-row">
+      <span class="proj-num">001 — 2026</span>
+      <span class="role-pill filled">Lead Developer</span>
+      <span class="role-pill">Solo</span>
+    </div>
+    <div class="proj-name">EvaLabs<br><span class="accent">Duck Game</span></div>
+    <div class="tags-row">
+      <span class="tag">Unreal Engine 5.6</span>
+      <span class="tag">C++</span>
+      <span class="tag">Mixed Reality</span>
+      <span class="tag">Meta Quest</span>
+      <span class="tag">OpenXR</span>
+      <span class="tag">Metashape</span>
+      <span class="tag">ESP32</span>
+      <span class="tag">Blueprints</span>
+    </div>
+  </div>
+
+  <div class="img-strip">
+    <img src="images/Game-Simulation/Evalabs/roomAnchor.png" alt="EvaLabs main">
+    <img src="images/Game-Simulation/Evalabs/smartroom.png" alt="Smart Room">
+    <img src="images/Game-Simulation/Evalabs/TheThumb.jpg" alt="Hardware">
+    <img src="images/Game-Simulation/Evalabs/marker.png" alt="AR Marker">
+  </div>
+
+  <div class="content-grid wide">
+    <div>
+      <div class="section">
+        <div class="section-label">Overview</div>
+        <div class="section-body">
+          A mixed-reality duck hunting game for Meta Quest headsets, built in Unreal Engine 5.6 for the EvaLabs project showcase.
+          Players shoot virtual ducks overlaid onto the real world using MR passthrough, with a physical ESP32-powered gun controller
+          that sends haptic feedback and trigger events. The game ships with 5 distinct modes, 3D-photogrammetry-scanned ducks,
+          and a custom leaderboard system.
+        </div>
+        <div class="links-inline">
+          github.com/Vuyne &nbsp;·&nbsp;
+          <a href="https://youtu.be/rUAOFt4ht3E">Demo: youtu.be/rUAOFt4ht3E</a>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Game Modes</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">MODE 1</div>
+            <div>
+              <div class="step-title">Time Attack</div>
+              <div class="step-desc">Score maximum ducks before the timer expires. Difficulty scales with speed.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">MODE 2</div>
+            <div>
+              <div class="step-title">Accuracy Challenge</div>
+              <div class="step-desc">Limited ammo — precision over volume. Misses cost ammo, not time.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">MODE 3</div>
+            <div>
+              <div class="step-title">Survival Wave</div>
+              <div class="step-desc">Endless increasing duck waves; game ends when 5 escape.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">MODE 4</div>
+            <div>
+              <div class="step-title">Golden Duck</div>
+              <div class="step-desc">One high-value target among decoys — identify and eliminate only the golden duck.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">MODE 5</div>
+            <div>
+              <div class="step-title">Co-op Hunt</div>
+              <div class="step-desc">Two-player split scoring; competitive cooperative round with shared leaderboard.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section">
+        <div class="section-label">Key Technical Work</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">SYS 01</div>
+            <div>
+              <div class="step-title">MR Passthrough Integration</div>
+              <div class="step-desc">OpenXR passthrough API for real-world overlay. Ducks spawn and navigate in physical room using plane detection.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">SYS 02</div>
+            <div>
+              <div class="step-title">ESP32 Gun Controller</div>
+              <div class="step-desc">Physical trigger input over BLE/serial. Haptic rumble feedback on hit. Gun mapped 1:1 to in-game aim direction.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">SYS 03</div>
+            <div>
+              <div class="step-title">Photogrammetry Ducks</div>
+              <div class="step-desc">3D-scanned real duck models via Metashape. Optimized mesh and LODs for Quest hardware constraints.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">SYS 04</div>
+            <div>
+              <div class="step-title">Duck AI & Navigation</div>
+              <div class="step-desc">Spline-based flight paths with randomized variance. State machine for idle, flee, and hit reactions.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">SYS 05</div>
+            <div>
+              <div class="step-title">Leaderboard System</div>
+              <div class="step-desc">Persistent per-mode high score tracking. Animated score feed and end-screen summary.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <div class="outcome-label">Outcome</div>
+        <div class="outcome-text">
+          A complete, shippable MR game — five game modes, physical controller, photorealistic ducks — demonstrating
+          full-stack XR development from hardware integration to polished gameplay loop.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer">
+    <span>Vy Lo · Portfolio 2026</span>
+    <span>02 — EvaLabs Duck Game</span>
+    <span>Unreal Engine 5.6 · MR · Meta Quest</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — RED BULL F1 SIMULATOR
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pg-header">
+    <div class="pg-logo">V y L o</div>
+    <div class="pg-meta">03 / 08 — HARDWARE & FABRICATION</div>
+  </div>
+
+  <div class="proj-title-block">
+    <div class="proj-num-row">
+      <span class="proj-num">001 — 2025</span>
+      <span class="role-pill filled">Builder</span>
+      <span class="role-pill">Solo Build</span>
+    </div>
+    <div class="proj-name">Red Bull<br><span class="accent">F1 Simulator</span></div>
+    <div class="tags-row">
+      <span class="tag">Physical Build</span>
+      <span class="tag">ButtKicker Haptics</span>
+      <span class="tag">Heat-Set Inserts</span>
+      <span class="tag">Deck Fabrication</span>
+      <span class="tag">Sim Racing</span>
+      <span class="tag">Ergonomics</span>
+    </div>
+  </div>
+
+  <div class="img-strip">
+    <img src="images/Cad-Arduino/RedBull/Racing_car.PNG" alt="Red Bull F1 Simulator">
+    <img src="images/Cad-Arduino/RedBull/Teamwork.JPG" alt="Team">
+    <img src="images/Cad-Arduino/RedBull/Dremel.PNG" alt="Dremel fabrication">
+    <img src="images/Cad-Arduino/RedBull/MetalStand.jpg" alt="Metal stand">
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="section">
+        <div class="section-label">Overview</div>
+        <div class="section-body">
+          A full-scale Red Bull Racing F1 simulator cockpit built from scratch — structural deck,
+          custom seat mount, haptic feedback via ButtKicker transducers, and branded livery.
+          Designed for immersive sim-racing with body-felt vibration matched to on-track events:
+          curb strikes, engine RPM, collisions, and gear changes.
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Build Process</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">STEP 01</div>
+            <div>
+              <div class="step-title">Structural Frame & Deck</div>
+              <div class="step-desc">Fabricated the main cockpit deck from sheet material, cut to F1 tub proportions. Planned mounting points for pedals, wheel base, and seat with correct ergonomic angles.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 02</div>
+            <div>
+              <div class="step-title">Heat-Set Insert Joints</div>
+              <div class="step-desc">Used brass heat-set inserts throughout structural joints for reliable, rethreadable fastening — no stripped plastic, repairable if disassembled.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 03</div>
+            <div>
+              <div class="step-title">ButtKicker Haptic Integration</div>
+              <div class="step-desc">Mounted ButtKicker transducers to seat and floor deck. Wired to dedicated amplifier. Configured SimHub telemetry output for RPM, curb, collision, and ABS events.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 04</div>
+            <div>
+              <div class="step-title">Livery & Finishing</div>
+              <div class="step-desc">Applied Red Bull Racing livery vinyl. Fitted carbon-look trim panels. Cable management and cockpit lighting to match broadcast F1 aesthetic.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section">
+        <div class="section-label">Hardware Specs</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">HW 01</div>
+            <div>
+              <div class="step-title">ButtKicker LFE Transducer</div>
+              <div class="step-desc">Low-frequency actuator converts audio signal to physical vibration. Mounted under seat and deck plate.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">HW 02</div>
+            <div>
+              <div class="step-title">Heat-Set Brass Inserts</div>
+              <div class="step-desc">M3/M4 threaded inserts pressed into structural points with soldering iron for permanent, load-bearing threads.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">HW 03</div>
+            <div>
+              <div class="step-title">SimHub Integration</div>
+              <div class="step-desc">Telemetry-to-haptic pipeline: game data → SimHub → amplifier → transducers. Sub-100ms latency for realistic feel.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">HW 04</div>
+            <div>
+              <div class="step-title">Deck Fabrication</div>
+              <div class="step-desc">Precision-cut base plate and side pods. Slotted channels for cable routing. Adjustable pedal plate position.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <div class="outcome-label">Outcome</div>
+        <div class="outcome-text">
+          A full-scale F1 cockpit with body-felt haptics, structural rigidity, and broadcast-quality livery —
+          demonstrating fabrication, hardware integration, and ergonomic design from a single builder.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer">
+    <span>Vy Lo · Portfolio 2026</span>
+    <span>03 — Red Bull F1 Simulator</span>
+    <span>Physical Build · Haptics · Fabrication</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 3 — NO-BUTTON FIGHTER
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pg-header">
+    <div class="pg-logo">V y L o</div>
+    <div class="pg-meta">04 / 08 — GAME & SIMULATION</div>
+  </div>
+
+  <div class="proj-title-block">
+    <div class="proj-num-row">
+      <span class="proj-num">001 — 2026</span>
+      <span class="role-pill filled">Solo Developer</span>
+    </div>
+    <div class="proj-name">No-Button<br><span class="accent">Fighter</span></div>
+    <div class="tags-row">
+      <span class="tag">Unity 6</span>
+      <span class="tag">C#</span>
+      <span class="tag">Ultraleap SDK</span>
+      <span class="tag">SolidWorks</span>
+      <span class="tag">3D Printing</span>
+      <span class="tag">Serial Communication</span>
+      <span class="tag">Mixamo</span>
+    </div>
+  </div>
+
+  <div class="img-strip">
+    <img src="images/Game-Simulation/NoButtonfighter/StreetFighter-GamePlay.png" alt="Gameplay">
+    <img src="images/Game-Simulation/NoButtonfighter/IMG_7685.jpg" alt="Process">
+    <img src="images/Game-Simulation/NoButtonfighter/StreetFighter-MainMenu.png" alt="Main Menu">
+    <img src="images/Game-Simulation/NoButtonfighter/StreetFighter-Result.jpg" alt="Result">
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="section">
+        <div class="section-label">Overview</div>
+        <div class="section-body">
+          A gesture-controlled 3D fighting game built in Unity where players fight entirely without
+          buttons. Using an Ultraleap hand-tracking sensor, real-time palm velocity and position
+          data is mapped to in-game actions — punches, dodges, fireballs, and movement.
+          A custom 3D-printed mount and serial communication platform complete the physical experience.
+        </div>
+        <div class="links-inline">
+          github.com/Vuyne/StreetFighterGame-WithNoButton-HandTracking- &nbsp;·&nbsp;
+          <a href="https://youtu.be/IZTNOuPSSsQ">Demo: youtu.be/IZTNOuPSSsQ</a>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Process</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">STEP 01</div>
+            <div>
+              <div class="step-title">Concept & Hardware Design</div>
+              <div class="step-desc">Designed the sensor platform in SolidWorks, 3D-printed and assembled housing. Established serial communication protocol between motion platform and Unity.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 02</div>
+            <div>
+              <div class="step-title">Gesture Mapping</div>
+              <div class="step-desc">Integrated Leap Motion SDK for real-time palm velocity and position. Forward thrust → punch; lateral → walk; vertical lift → dodge; dual-hand push → fireball.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 03</div>
+            <div>
+              <div class="step-title">AI Opponent & Combat System</div>
+              <div class="step-desc">Autonomous OpponentAI navigates toward player, executes randomized attack combos with cooldown logic, responds to damage with hit animations and health reduction.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 04</div>
+            <div>
+              <div class="step-title">Polish & Game Loop</div>
+              <div class="step-desc">Particle effects per attack, spatial audio with randomized hit sounds, background music, win/lose panels, game manager handling scene transitions and time control.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section">
+        <div class="section-label">Gesture System</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">JAB</div>
+            <div>
+              <div class="step-title">Forward Palm Thrust</div>
+              <div class="step-desc">Palm velocity threshold forward → quick jab. Speed modulates damage.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">HOOK</div>
+            <div>
+              <div class="step-title">Lateral Swing</div>
+              <div class="step-desc">Horizontal palm swing → hook attack with wider hitbox.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">DODGE</div>
+            <div>
+              <div class="step-title">Vertical Lift</div>
+              <div class="step-desc">Both palms raised upward → dodge roll animation triggered.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">FIREBALL</div>
+            <div>
+              <div class="step-title">Dual-Hand Push</div>
+              <div class="step-desc">Both hands simultaneous forward thrust → special fireball projectile.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">WALK</div>
+            <div>
+              <div class="step-title">Lateral Hand Position</div>
+              <div class="step-desc">Left/right dominant hand position → character movement direction.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <div class="outcome-label">Outcome</div>
+        <div class="outcome-text">
+          A fully playable fighting game controlled entirely through bare hands —
+          reliably distinguishing jabs, hooks, dodges, and fireballs in real time using
+          palm velocity thresholds, demonstrating a novel physical-digital interaction model.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer">
+    <span>Vy Lo · Portfolio 2026</span>
+    <span>04 — No-Button Fighter</span>
+    <span>Unity · Ultraleap · Gesture Control</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 4 — DRONE OLYMPIC SIMULATION
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pg-header">
+    <div class="pg-logo">V y L o</div>
+    <div class="pg-meta">05 / 08 — GAME & SIMULATION</div>
+  </div>
+
+  <div class="proj-title-block">
+    <div class="proj-num-row">
+      <span class="proj-num">002 — 2025</span>
+      <span class="role-pill filled">Main Coder</span>
+      <span class="role-pill">2-Person Team</span>
+    </div>
+    <div class="proj-name">Drone Olympic<br><span class="accent">Simulation</span></div>
+    <div class="tags-row">
+      <span class="tag">Unity</span>
+      <span class="tag">C#</span>
+      <span class="tag">Rigidbody Physics</span>
+      <span class="tag">Camera System</span>
+      <span class="tag">UI Toolkit</span>
+      <span class="tag">AudioSource</span>
+    </div>
+  </div>
+
+  <div class="img-strip">
+    <img src="images/Drone/Drone-1.png" alt="Drone main">
+    <img src="images/Drone/Drone-2.png" alt="Flight">
+    <img src="images/Drone/Drone-3.png" alt="Camera">
+    <img src="images/Drone/Drone-4.png" alt="Capture">
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="section">
+        <div class="section-label">Overview</div>
+        <div class="section-body">
+          A drone-based simulation focused on cinematic camera experience rather than competitive racing.
+          The project emphasises capturing high-quality footage using multiple in-game camera systems,
+          supporting both exploration and structured scene recording within a controlled environment.
+        </div>
+        <div class="links-inline">
+          github.com/Vuyne/DroneSimulation &nbsp;·&nbsp;
+          <a href="https://youtu.be/8y-zs-PKdqE">Demo: youtu.be/8y-zs-PKdqE</a>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">My Contribution</div>
+        <div class="contrib">
+          <div class="contrib-head">Vy Lo — Main Coder</div>
+          <div class="contrib-row">
+            <div class="contrib-dot"></div>
+            <div class="contrib-text">Drone movement system — Rigidbody-based flight control with thrust, torque, drag, and stability tuning</div>
+          </div>
+          <div class="contrib-row">
+            <div class="contrib-dot"></div>
+            <div class="contrib-text">Camera system — multiple cinematic modes (follow, orbit, freecam, cinematic lock)</div>
+          </div>
+          <div class="contrib-row">
+            <div class="contrib-dot"></div>
+            <div class="contrib-text">Media capture — photo and video recording displayed on a large in-game screen UI</div>
+          </div>
+          <div class="contrib-row">
+            <div class="contrib-dot"></div>
+            <div class="contrib-text">Interaction systems — crash vibration, battery drain, and return-to-charging loop</div>
+          </div>
+          <div class="contrib-other">Partner: environment design & scene composition</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section">
+        <div class="section-label">Process</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">STEP 01</div>
+            <div>
+              <div class="step-title">Flight & Movement System</div>
+              <div class="step-desc">Built Rigidbody-based drone movement with tuned thrust, torque, and drag for stable cinematic control. Iterated sensitivity curves for smooth framing at low speeds.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 02</div>
+            <div>
+              <div class="step-title">Camera Modes System</div>
+              <div class="step-desc">Implemented multiple cinematic camera modes — follow cam, orbit, freecam, and cinematic lock — switchable at runtime for flexible recording setups.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 03</div>
+            <div>
+              <div class="step-title">Photo & Video Capture</div>
+              <div class="step-desc">Built in-game capture system outputting photo and video to a large screen UI, simulating a real drone media workflow within the game world.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 04</div>
+            <div>
+              <div class="step-title">Battery & Interaction Loop</div>
+              <div class="step-desc">Added crash vibration feedback, progressive battery consumption, and a charging station return mechanic to create a complete gameplay loop.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <div class="outcome-label">Outcome</div>
+        <div class="outcome-text">
+          A cinematic drone simulation centered on camera-driven storytelling — enabling players to capture
+          dynamic photos and videos through flexible camera systems while managing environmental
+          interaction and energy constraints.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer">
+    <span>Vy Lo · Portfolio 2026</span>
+    <span>05 — Drone Olympic Simulation</span>
+    <span>Unity · C# · Camera Systems</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 5 — NLP IPA RESEARCH
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pg-header">
+    <div class="pg-logo">V y L o</div>
+    <div class="pg-meta">06 / 08 — DATA & AI</div>
+  </div>
+
+  <div class="proj-title-block">
+    <div class="proj-num-row">
+      <span class="proj-num">003 — 2025–2026</span>
+      <span class="role-pill filled">Researcher</span>
+    </div>
+    <div class="proj-name sm">Phonological Repr.<br>for <span class="accent">European</span> Speech</div>
+    <div class="tags-row">
+      <span class="tag">PyTorch 2.6</span>
+      <span class="tag">Transformers 4.57</span>
+      <span class="tag">CoVoST 2</span>
+      <span class="tag">IPA</span>
+      <span class="tag">CTC Loss</span>
+      <span class="tag">espeak-ng</span>
+      <span class="tag">Stanza</span>
+      <span class="tag">librosa</span>
+      <span class="tag">NVIDIA H100</span>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="section">
+        <div class="section-label">Overview</div>
+        <div class="section-body">
+          An end-to-end speech translation system using IPA (International Phonetic Alphabet)
+          as an intermediate phonetic supervision signal inside the encoder. Rather than relying
+          on orthographic representations, the model learns phonetic structure directly — aligning
+          computational representations with the intrinsic structure of spoken language.
+        </div>
+        <div class="ipa-sample">
+          "Morgenstund hat Gold im Mund."<br>
+          <span>→ m ˈɔ ɾ ɡ ə n s t ˌʊ n t | h a t | ɡ ˈɔ l t | ɪ m | m ˈʊ n t</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Process</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">WP 01</div>
+            <div>
+              <div class="step-title">Data Preparation</div>
+              <div class="step-desc">Downloaded CoVoST 2 DE→EN (127,834 samples). Extracted 80-dim log-mel filterbank features. Converted German text → IPA via espeak-ng. Built homophone dictionary with Stanza POS disambiguation.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">WP 02</div>
+            <div>
+              <div class="step-title">Model Architecture</div>
+              <div class="step-desc">12-layer Transformer encoder + 6-layer decoder. Intermediate CTC Loss at encoder layer 6 targeting IPA sequences. Combined loss: λ × L_CTC + (1−λ) × L_CE, λ=0.3.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">WP 03</div>
+            <div>
+              <div class="step-title">Training on H100</div>
+              <div class="step-desc">15 epochs, lr=1e-5, batch=32 on NVIDIA H100 80GB. Loss: 2.14 → 0.54. Resumable checkpointing across sessions.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">WP 04</div>
+            <div>
+              <div class="step-title">Homophone Resolution</div>
+              <div class="step-desc">23 homophone groups identified (e.g. /m ˈeː ɾ/ → mehr, meer). POS-based disambiguation via Stanza resolves ambiguous IPA in context.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section">
+        <div class="section-label">Architecture</div>
+        <div style="background:var(--ink);color:var(--paper);padding:10px;font-size:7px;letter-spacing:0.08em;line-height:2;text-align:center;">
+          Raw Audio Waveform (DE)<br>
+          ↓<br>
+          80-dim Log-Mel Filterbank<br>
+          ↓<br>
+          Input Projection (80→768)<br>
+          ↓<br>
+          Transformer Encoder — Layers 1–6<br>
+          <span style="color:var(--accent)">↓ ⚡ Intermediate CTC Loss → IPA</span><br>
+          <span style="color:var(--accent);border:1px solid var(--accent);padding:2px 8px;display:inline-block;">CTC Head → IPA Sequence</span><br>
+          ↓<br>
+          Transformer Encoder — Layers 7–12<br>
+          ↓<br>
+          Transformer Decoder (6 layers)<br>
+          ↓<br>
+          Output: English Translation<br>
+          <span style="color:#555;font-size:6px;">L_total = 0.3 × L_CTC + 0.7 × L_CE</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Training Progress</div>
+        <div class="loss-chart">
+          <div class="loss-row">
+            <div class="loss-label">Epoch 1</div>
+            <div class="loss-bar-wrap"><div class="loss-bar" style="width:100%"></div></div>
+            <div class="loss-val">2.148</div>
+          </div>
+          <div class="loss-row">
+            <div class="loss-label">Epoch 3</div>
+            <div class="loss-bar-wrap"><div class="loss-bar" style="width:44%"></div></div>
+            <div class="loss-val">0.955</div>
+          </div>
+          <div class="loss-row">
+            <div class="loss-label">Epoch 6</div>
+            <div class="loss-bar-wrap"><div class="loss-bar" style="width:32%"></div></div>
+            <div class="loss-val">0.683</div>
+          </div>
+          <div class="loss-row">
+            <div class="loss-label">Epoch 10</div>
+            <div class="loss-bar-wrap"><div class="loss-bar" style="width:27%"></div></div>
+            <div class="loss-val">0.588</div>
+          </div>
+          <div class="loss-row">
+            <div class="loss-label">Epoch 15</div>
+            <div class="loss-bar-wrap"><div class="loss-bar final" style="width:25%"></div></div>
+            <div class="loss-val">0.541</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-cell">
+          <div class="stat-num">127K</div>
+          <div class="stat-sub">CoVoST 2<br>DE→EN samples</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">54</div>
+          <div class="stat-sub">IPA tokens<br>+ special</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">0.54</div>
+          <div class="stat-sub">Final loss<br>epoch 15</div>
+        </div>
+      </div>
+
+      <div class="outcome" style="margin-top:8px;">
+        <div class="outcome-label">Key Contribution</div>
+        <div class="outcome-text">
+          Intermediate CTC Loss at encoder layer 6 forces the model to learn phonetically grounded
+          representations — enabling cross-lingual transfer without orthographic systems.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer">
+    <span>Vy Lo · Portfolio 2026</span>
+    <span>06 — NLP IPA Research</span>
+    <span>PyTorch · Transformers · CoVoST 2 · H100</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 6 — MULTI-DATASET EDA
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pg-header">
+    <div class="pg-logo">V y L o</div>
+    <div class="pg-meta">07 / 08 — DATA & AI</div>
+  </div>
+
+  <div class="proj-title-block">
+    <div class="proj-num-row">
+      <span class="proj-num">001 — 2025</span>
+      <span class="role-pill filled">Analyst</span>
+      <span class="role-pill">Solo</span>
+    </div>
+    <div class="proj-name">Multi-Dataset<br><span class="accent">EDA</span></div>
+    <div class="tags-row">
+      <span class="tag">Python</span>
+      <span class="tag">Pandas</span>
+      <span class="tag">Matplotlib</span>
+      <span class="tag">Plotly Express</span>
+      <span class="tag">Seaborn</span>
+      <span class="tag">Jupyter Notebook</span>
+      <span class="tag">NumPy</span>
+    </div>
+  </div>
+
+  <div class="img-strip">
+    <img src="images/Data-AI/EDA/eda-1.png" alt="EDA main">
+    <img src="images/Data-AI/EDA/eda-2.png" alt="Distributions">
+    <img src="images/Data-AI/EDA/eda-3.png" alt="Relationships">
+    <img src="images/Data-AI/EDA/eda-4.png" alt="Insights">
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="section">
+        <div class="section-label">Overview</div>
+        <div class="section-body">
+          A comprehensive exploratory data analysis project spanning multiple real-world datasets.
+          Using the full Python data stack — Pandas for wrangling, Matplotlib for static plots,
+          Plotly Express for interactive visualisations — the work uncovers hidden patterns,
+          outliers, distributions, and relationships across varied data domains.
+        </div>
+        <div class="links-inline">
+          github.com/Vuyne/EDAProject
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Process</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">STEP 01</div>
+            <div>
+              <div class="step-title">Data Ingestion & Cleaning</div>
+              <div class="step-desc">Loaded multiple datasets, handled missing values, removed duplicates, normalised data types, and documented each dataset's provenance and structure.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 02</div>
+            <div>
+              <div class="step-title">Univariate Analysis</div>
+              <div class="step-desc">Examined individual feature distributions using histograms, KDE plots, and box plots. Identified skewness, outliers, and key statistical summaries per column.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 03</div>
+            <div>
+              <div class="step-title">Multivariate Exploration</div>
+              <div class="step-desc">Investigated relationships between features through grouped bar charts, scatter plots with colour-encoded categories, and interactive Plotly Express charts for dynamic drill-down views.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 04</div>
+            <div>
+              <div class="step-title">Insight Communication</div>
+              <div class="step-desc">Documented findings in structured Jupyter notebooks with annotated charts, written observations, and reproducible code blocks for each dataset.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section">
+        <div class="section-label">Analysis Methods</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">VIZ 01</div>
+            <div>
+              <div class="step-title">Distribution Analysis</div>
+              <div class="step-desc">Histograms + KDE overlays to reveal skewness, bimodality, and tail behaviour. Box plots for outlier identification per feature.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">VIZ 02</div>
+            <div>
+              <div class="step-title">Correlation Mapping</div>
+              <div class="step-desc">Heatmaps (Seaborn) for pairwise Pearson/Spearman correlation. Flagged multicollinearity before modelling.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">VIZ 03</div>
+            <div>
+              <div class="step-title">Interactive Drill-Down</div>
+              <div class="step-desc">Plotly Express scatter/bar charts with colour-encoded categories, hover tooltips, and filter controls for dynamic exploration.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">VIZ 04</div>
+            <div>
+              <div class="step-title">Grouped Comparisons</div>
+              <div class="step-desc">Faceted plots and grouped bar charts to compare distributions across categorical subgroups within each dataset.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Tech Stack</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;">
+          <span class="tag">Python 3.11</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Plotly Express</span>
+          <span class="tag">Seaborn</span>
+          <span class="tag">Jupyter</span>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <div class="outcome-label">Outcome</div>
+        <div class="outcome-text">
+          A reproducible EDA pipeline adaptable to any tabular dataset — demonstrating fluency
+          across the full analysis workflow from raw ingestion to actionable insight,
+          with both static and interactive visualisation outputs.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer">
+    <span>Vy Lo · Portfolio 2026</span>
+    <span>07 — Multi-Dataset EDA</span>
+    <span>Python · Pandas · Plotly · Seaborn</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 8 — COMMUNITY & ACTIVITIES
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pg-header">
+    <div class="pg-logo">V y L o</div>
+    <div class="pg-meta">08 / 08 — COMMUNITY & EXTRACURRICULAR</div>
+  </div>
+
+  <div class="proj-title-block">
+    <div class="proj-num-row">
+      <span class="proj-num">2020 — 2026</span>
+    </div>
+    <div class="proj-name">Community &amp;<br><span class="accent">Activities</span></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- FlightFes -->
+  <div class="comm-section">
+    <div class="comm-header">
+      <div>
+        <div class="comm-title">FlightFes Hackathon</div>
+        <div class="comm-role">Simulation Engineer</div>
+      </div>
+      <div class="comm-year">2025</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div>
+        <div class="comm-body">
+          Built and deployed a Unity-based drone simulation for a multi-team aerospace hackathon.
+          Responsible for all simulation engineering — flight physics, drone control systems,
+          scenario scripting, and real-time telemetry display — within the 48-hour event window.
+        </div>
+        <div class="tags-row">
+          <span class="tag">Unity</span>
+          <span class="tag">Simulation</span>
+          <span class="tag">Drone Systems</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:7px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Awards — 5/5</div>
+        <div class="awards-list">
+          <div class="award-item">
+            <div class="award-dot"><span>★</span></div>
+            <div>Best Overall Company</div>
+          </div>
+          <div class="award-item">
+            <div class="award-dot"><span>★</span></div>
+            <div>Best Drone Scenario</div>
+          </div>
+          <div class="award-item">
+            <div class="award-dot"><span>★</span></div>
+            <div>Best Mobile App</div>
+          </div>
+          <div class="award-item">
+            <div class="award-dot"><span>★</span></div>
+            <div>Best Cybersecurity Plan</div>
+          </div>
+          <div class="award-item">
+            <div class="award-dot"><span>★</span></div>
+            <div>Best Cross-Disciplinary Collaboration</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Press Club + Hanfu side by side -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+    <div class="comm-section" style="margin-bottom:0;">
+      <div class="comm-header">
+        <div>
+          <div class="comm-title">High School Press<br>& Media Club</div>
+          <div class="comm-role">Vice President</div>
+        </div>
+        <div class="comm-year">2020–2023</div>
+      </div>
+      <div class="comm-body">
+        Rose from Technical Division member to Vice President over three years.
+        Led content production, managed a team of writers and photographers,
+        and oversaw social media strategy and visual output for the school publication.
+      </div>
+      <div class="tags-row">
+        <span class="tag">Leadership</span>
+        <span class="tag">Social Media</span>
+        <span class="tag">Visual Content</span>
+      </div>
+      <div style="margin-top:8px;font-size:7.5px;color:var(--muted);line-height:1.5;">
+        Technical Division (2020–2021) → VP (2021–2023)<br>
+        Supervised team of 12 across writing, design, and media production.
+      </div>
+    </div>
+
+    <div class="comm-section" style="margin-bottom:0;">
+      <div class="comm-header">
+        <div>
+          <div class="comm-title">Hanfu Orlando<br>Club</div>
+          <div class="comm-role">Dance Performance Member</div>
+        </div>
+        <div class="comm-year">2023–2026</div>
+      </div>
+      <div class="comm-body">
+        Active performance member representing traditional Chinese clothing and dance culture
+        at community events across the Orlando area.
+        Participated in choreographed group performances for Lunar New Year,
+        Mid-Autumn Festival, and cultural showcases.
+      </div>
+      <div class="tags-row">
+        <span class="tag">Traditional Dance</span>
+        <span class="tag">Hanfu Costume</span>
+        <span class="tag">Cultural Heritage</span>
+      </div>
+      <div style="margin-top:8px;font-size:7.5px;color:var(--muted);line-height:1.5;">
+        Events: Lunar New Year · Mid-Autumn Festival<br>
+        Community Events · Cultural Showcases
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer">
+    <span>Vy Lo · Portfolio 2026</span>
+    <span>08 — Community & Activities</span>
+    <span>FlightFes · Press Club · Hanfu Orlando</span>
+  </div>
+</div>
+
+</body>
+</html>

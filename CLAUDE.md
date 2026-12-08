@@ -1,0 +1,1 @@
+- Change the site's colors in the `:root` variables at the top of `css/style.css`.
